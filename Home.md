@@ -69,37 +69,37 @@ Number 31536000000 - represents a year.
 
 ### `new Date().format(formatStr)`
 
- Format a date as a readable string.
- @param {string} formatStr - A string to dictate how to format the date.
- @returns {string|false} - The formatted date string or false if the instance is not a valid date.
+ - Format a date as a readable string.
+ - @param {string} formatStr - A string to dictate how to format the date.
+ - @returns {string|false} - The formatted date string or false if the instance is not a valid date.
 
 ### `new Date().elapsedSince(date)`
 
- Get the elapsed time between the instance date and the date given.
- @param {Date} date - A starting or ending Date.
- @returns {object} elapsed - The returned object contains 6 numeric properties and 2 methods:
-   elapsed.y {number} number of years elapsed between the two Dates.
-   elapsed.d {number} number of days elapsed between the two dates (after calculating years).
-   elapsed.h {number} number of hours elapsed between the two dates (after calculating days).
-   elapsed.m {number} number of months elapsed between the two dates (after calculating hours).
-   elapsed.s {number} number of seconds elapsed between the two dates (after calculating minutes).
-   elapsed.ms {number} number of milliseconds elapsed between the two dates (after calculating seconds).
-   elapsed.verbose {function} returns a verbose English string (eg. '3 years, 1 hour, and 42 seconds').
-   elapsed.clock {function} returns string displaying the elapsed time in hours, minutes, seconds and milliseconds (eg. '3:12:34.234').
+ - Get the elapsed time between the instance date and the date given.
+ - @param {Date} date - A starting or ending Date.
+ - @returns {object} elapsed - The returned object contains 6 numeric properties and 2 methods:
+   - elapsed.y {number} number of years elapsed between the two Dates.
+   - elapsed.d {number} number of days elapsed between the two dates (after calculating years).
+   - elapsed.h {number} number of hours elapsed between the two dates (after calculating days).
+   - elapsed.m {number} number of months elapsed between the two dates (after calculating hours).
+   - elapsed.s {number} number of seconds elapsed between the two dates (after calculating minutes).
+   - elapsed.ms {number} number of milliseconds elapsed between the two dates (after calculating seconds).
+   - elapsed.verbose {function} returns a verbose English string (eg. '3 years, 1 hour, and 42 seconds').
+   - elapsed.clock {function} returns string displaying the elapsed time in hours, minutes, seconds and milliseconds (eg. '3:12:34.234').
 
 ### `new Date().plus(quantity, period)`
 
- Add a certain amount of time to the Date instance.
- @param {number} quantity - The number of `period`s to add.
- @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
- @example - `new Date().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
+ - Add a certain amount of time to the Date instance.
+ - @param {number} quantity - The number of `period`s to add.
+ - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
+ - @example - `new Date().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
 
 ### `new Date().minus(quantity, period)`
 
- Subtract a certain amount of time from the Date instance.
- @param {number} quantity - The number of `period`s to subtract.
- @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
- @example - `new Date().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
+ - Subtract a certain amount of time from the Date instance.
+ - @param {number} quantity - The number of `period`s to subtract.
+ - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
+ - @example - `new Date().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
 
 ## Static Methods
 
