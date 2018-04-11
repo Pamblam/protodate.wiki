@@ -92,6 +92,7 @@ Number 31536000000 - represents a year.
  - Add a certain amount of time to the Date instance.
  - @param {number} quantity - The number of `period`s to add.
  - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
+ - @returns {Date} - Mutates the date and returns itself.
  - @example - `new Date().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
 
 ### `new Date().minus(quantity, period)`
@@ -99,25 +100,36 @@ Number 31536000000 - represents a year.
  - Subtract a certain amount of time from the Date instance.
  - @param {number} quantity - The number of `period`s to subtract.
  - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
+ - @returns {Date} - Mutates the date and returns itself.
  - @example - `new Date().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
 
 ## Static Methods
 
 ### `Date.parse(dateStr[, formatStr])`
 
-@todo
+ - Parse a Date string and return a Date object.
+ - @param {string} dateStr - The date string to parse (eg. 'January 3rd 2034' or '2034/01/03 23:00').
+ - @param {string} formatStr - A format string explaining the format the date string is in. This parameter is optional, parse will attempt to guess the format if not provided but it's faster if the format is known.
+ - @returns {Date|false} - The parsed Date object or false if either parameter is nonsense.
 
 ### `Date.guessFormat(dateStr)`
 
-@todo
+ - Guess the format string used for a given date string.
+ - @param {string} dateStr - The date string to guess the format of.
+ - @returns {string|false} - The probable format string or false if the input is nonsense.
 
 ### `Date.isDate(date)`
 
-@todo
+ - Validate a date object.
+ - @param {any} date - The object to test.
+ - @returns {boolean} - true if the object is a valid Date instance, else false.
 
 ### `Date.validateFormat(dateStr, formatStr)`
 
-@todo
+ - Validate a date string against a format string.
+ - @param {string} - The date string to test.
+ - @param {string} - The format string to test the date string against.
+ - @returns {boolean} - True if the date string matches the format string else false.
 
 ## Formatting Reference
 
