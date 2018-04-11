@@ -30,39 +30,39 @@
 
 ### `Date.MONTHS`
 
-@todo
+An array of Month Names (January - December).
 
 ### `Date.DAYS`
 
-@todo
+An array of day names (Sunday - Saturday).
 
 ### `Date.PROTODATE_VERSION`
 
-@todo
+The current version of Protodate (eg. '1.1.1').
 
 ### `Date.MILLISECOND`
 
-@todo
+Number 1 - represents a millisecond.
 
 ### `Date.SECOND`
 
-@todo
+Number 1000 - represents a second.
 
 ### `Date.MINUTE`
 
-@todo
+Number 60000 - represents a minute.
 
 ### `Date.HOUR`
 
-@todo
+Number 3600000 - represents an hour.
 
 ### `Date.DAY`
 
-@todo
+Number 86400000 - represents a day.
 
 ### `Date.YEAR`
 
-@todo
+Number 31536000000 - represents a year.
 
 ## Instance Methods
 
