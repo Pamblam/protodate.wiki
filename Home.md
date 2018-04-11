@@ -13,10 +13,15 @@
    - [`Date.DAY`](#dateday)
    - [`Date.YEAR`](#dateyear)
    - [`Date.TIME_FORMATS`](#datetimeformats)
+   - [`Date.DATE_FORMATS`](#datedateformats)
  - [Instance Methods](#instance-methods)
    - [`new Date().format(formatStr)`](#new-dateformatformatstr)
+   - [`new Date().elapsedSince(date)`](#new-dateelapsedsincedate)
  - [Static Methods](static-methods)
    - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
+   - [`Date.guessFormat(dateStr)`](#dateguessformatdatestr)
+   - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
+   - [`Date.isDate(date)`](#dateisdatedate)
 
 ## Constants
 
@@ -42,6 +47,12 @@
 
 ### `new Date().format(formatStr)`
 
+### `new Date().elapsedSince(date)`
+
 ## Static Methods
 
 ### `Date.parse(dateStr[, formatStr])`
+
+### `Date.guessFormat(dateStr)`
+
+### `Date.isDate(date)`
