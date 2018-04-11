@@ -17,6 +17,8 @@
  - [Instance Methods](#instance-methods)
    - [`new Date().format(formatStr)`](#new-dateformatformatstr)
    - [`new Date().elapsedSince(date)`](#new-dateelapsedsincedate)
+   - [`new Date().minus(quantity, period)`](#new-dateminusquantity-period)
+   - [`new Date().plus(quantity, period)`](#new-dateplusquantity-period)
  - [Static Methods](static-methods)
    - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
    - [`Date.guessFormat(dateStr)`](#dateguessformatdatestr)
@@ -48,6 +50,10 @@
 ### `new Date().format(formatStr)`
 
 ### `new Date().elapsedSince(date)`
+
+### `new Date().plus(quantity, period)`
+
+### `new Date().minus(quantity, period)`
 
 ## Static Methods
 
