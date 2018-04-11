@@ -24,41 +24,78 @@
    - [`Date.guessFormat(dateStr)`](#dateguessformatdatestr)
    - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
    - [`Date.isDate(date)`](#dateisdatedate)
+   - [`Date.validateFormat(dateStr, formatStr)`](#datevalidateformatdatestr-formatstr)
 
 ## Constants
 
 ### `Date.MONTHS`
 
+@todo
+
 ### `Date.DAYS`
+
+@todo
 
 ### `Date.PROTODATE_VERSION`
 
+@todo
+
 ### `Date.MILLISECOND`
+
+@todo
 
 ### `Date.SECOND`
 
+@todo
+
 ### `Date.MINUTE`
+
+@todo
 
 ### `Date.HOUR`
 
+@todo
+
 ### `Date.DAY`
 
+@todo
+
 ### `Date.YEAR`
+
+@todo
 
 ## Instance Methods
 
 ### `new Date().format(formatStr)`
 
+@todo
+
 ### `new Date().elapsedSince(date)`
+
+@todo
 
 ### `new Date().plus(quantity, period)`
 
+@todo
+
 ### `new Date().minus(quantity, period)`
+
+@todo
 
 ## Static Methods
 
 ### `Date.parse(dateStr[, formatStr])`
 
+@todo
+
 ### `Date.guessFormat(dateStr)`
 
+@todo
+
 ### `Date.isDate(date)`
+
+@todo
+
+### `Date.validateFormat(dateStr, formatStr)`
+
+@todo
