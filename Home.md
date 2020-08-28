@@ -1,88 +1,90 @@
-![Protodate Logo](https://i.imgur.com/rwU5zSL.png)
+![Protodate Logo](https://i.imgur.com/pvkUCeA.png)
 
 ## Contents
 
  - [Constants](#constants)
-   - [`Date.MONTHS`](#datemonths)
-   - [`Date.DAYS`](#datedays)
-   - [`Date.PROTODATE_VERSION`](#dateprotodateversion)
-   - [`Date.MILLISECOND`](#datemillisecond)
-   - [`Date.SECOND`](#datesecond)
-   - [`Date.MINUTE`](#dateminute)
-   - [`Date.HOUR`](#datehour)
-   - [`Date.DAY`](#dateday)
-   - [`Date.YEAR`](#dateyear)
-   - [`Date.TIME_FORMATS`](#datetimeformats)
-   - [`Date.DATE_FORMATS`](#datedateformats)
+   - [`ProtoDate.MONTHS`](#protodatemonths)
+   - [`ProtoDate.DAYS`](#protodatedays)
+   - [`ProtoDate.PROTODATE_VERSION`](#protodateprotodateversion)
+   - [`ProtoDate.MILLISECOND`](#protodatemillisecond)
+   - [`ProtoDate.SECOND`](#protodatesecond)
+   - [`ProtoDate.MINUTE`](#protodateminute)
+   - [`ProtoDate.HOUR`](#protodatehour)
+   - [`ProtoDate.DAY`](#protodateday)
+   - [`ProtoDate.YEAR`](#protodateyear)
+   - [`ProtoDate.TIME_FORMATS`](#protodatetimeformats)
+   - [`ProtoDate.DATE_FORMATS`](#protodatedateformats)
  - [Instance Methods](#instance-methods)
-   - [`new Date().format(formatStr)`](#new-dateformatformatstr)
-   - [`new Date().elapsedSince(date)`](#new-dateelapsedsincedate)
-   - [`new Date().minus(quantity, period)`](#new-dateminusquantity-period)
-   - [`new Date().plus(quantity, period)`](#new-dateplusquantity-period)
-   - [`new Date().getUnixTimestamp()`](#new-dategetunixtimestamp)
-   - [`new Date().getTimezone()`](#new-dategettimezone)
-   - [`new Date().isDST()`](#new-dateisdst)
-   - [`new Date().setTimezone(timezone)`](#new-datesettimezonetimezone)
+   - [`new ProtoDate().format(formatStr)`](#new-protodateformatformatstr)
+   - [`new ProtoDate().elapsedSince(date)`](#new-protodateelapsedsincedate)
+   - [`new ProtoDate().minus(quantity, period)`](#new-protodateminusquantity-period)
+   - [`new ProtoDate().plus(quantity, period)`](#new-protodateplusquantity-period)
+   - [`new ProtoDate().getUnixTimestamp()`](#new-protodategetunixtimestamp)
+   - [`new ProtoDate().getTimezone()`](#new-protodategettimezone)
+   - [`new ProtoDate().isDST()`](#new-protodateisdst)
+   - [`new ProtoDate().setTimezone(timezone)`](#new-protodatesettimezonetimezone)
+   - [`new ProtoDate().toDate()`](#new-protodatetodate)
  - [Static Methods](#static-methods)
-   - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
-   - [`Date.guessFormat(dateStr)`](#dateguessformatdatestr)
-   - [`Date.parse(dateStr[, formatStr])`](#dateparsedatestr-formatstr)
-   - [`Date.isDate(date)`](#dateisdatedate)
-   - [`Date.validateFormat(dateStr, formatStr)`](#datevalidateformatdatestr-formatstr)
-   - [`Date.isDSTObserved(timezone)`](#dateisdstobservedtimezone)
+   - [`ProtoDate.parse(dateStr[, formatStr])`](#protodateparsedatestr-formatstr)
+   - [`ProtoDate.guessFormat(dateStr)`](#protodateguessformatdatestr)
+   - [`ProtoDate.parse(dateStr[, formatStr])`](#protodateparsedatestr-formatstr)
+   - [`ProtoDate.isDate(date)`](#protodateisdatedate)
+   - [`ProtoDate.validateFormat(dateStr, formatStr)`](#protodatevalidateformatdatestr-formatstr)
+   - [`ProtoDate.isDSTObserved(timezone)`](#protodateisdstobservedtimezone)
+   - [`ProtoDate.fromDate(date)`](#protodatefromdatedate)
  - [Formatting Reference](#formatting-reference)
  - [Timezone Reference](#timezone-reference)
 
 ## Constants
 
-### `Date.MONTHS`
+### `ProtoDate.MONTHS`
 
 An array of Month Names (January - December).
 
-### `Date.DAYS`
+### `ProtoDate.DAYS`
 
 An array of day names (Sunday - Saturday).
 
-### `Date.PROTODATE_VERSION`
+### `ProtoDate.PROTODATE_VERSION`
 
 The current version of Protodate (eg. '1.1.1').
 
-### `Date.MILLISECOND`
+### `ProtoDate.MILLISECOND`
 
 Number 1 - represents a millisecond.
 
-### `Date.SECOND`
+### `ProtoDate.SECOND`
 
 Number 1000 - represents a second.
 
-### `Date.MINUTE`
+### `ProtoDate.MINUTE`
 
 Number 60000 - represents a minute.
 
-### `Date.HOUR`
+### `ProtoDate.HOUR`
 
 Number 3600000 - represents an hour.
 
-### `Date.DAY`
+### `ProtoDate.DAY`
 
 Number 86400000 - represents a day.
 
-### `Date.YEAR`
+### `ProtoDate.YEAR`
 
 Number 31536000000 - represents a year.
 
 ## Instance Methods
 
-### `new Date().format(formatStr)`
+### `new ProtoDate().format(formatStr)`
 
  - Format a date as a readable string.
  - @param {string} formatStr - A string to dictate how to format the date.
  - @returns {string|false} - The formatted date string or false if the instance is not a valid date.
 
-### `new Date().elapsedSince(date)`
+### `new ProtoDate().elapsedSince(date)`
 
  - Get the elapsed time between the instance date and the date given.
- - @param {Date} date - A starting or ending Date.
+ - @param {ProtoDate} date - A starting or ending Date.
  - @returns {object} elapsed - The returned object contains 6 numeric properties and 2 methods:
    - elapsed.y {number} number of years elapsed between the two Dates.
    - elapsed.d {number} number of days elapsed between the two dates (after calculating years).
@@ -93,80 +95,93 @@ Number 31536000000 - represents a year.
    - elapsed.verbose {function} returns a verbose English string (eg. '3 years, 1 hour, and 42 seconds').
    - elapsed.clock {function} returns string displaying the elapsed time in hours, minutes, seconds and milliseconds (eg. '3:12:34.234').
 
-### `new Date().plus(quantity, period)`
+### `new ProtoDate().plus(quantity, period)`
 
  - Add a certain amount of time to the Date instance.
  - @param {number} quantity - The number of `period`s to add.
  - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
  - @returns {Date} - Mutates the date and returns itself.
- - @example - `new Date().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
+ - @example - `new ProtoDate().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
 
-### `new Date().minus(quantity, period)`
+### `new ProtoDate().minus(quantity, period)`
 
  - Subtract a certain amount of time from the Date instance.
  - @param {number} quantity - The number of `period`s to subtract.
  - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
  - @returns {Date} - Mutates the date and returns itself.
- - @example - `new Date().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
+ - @example - `new ProtoDate().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
 
-### `new Date().getUnixTimestamp()`
+### `new ProtoDate().getUnixTimestamp()`
 
  - Get the unix timestamp of the date object
  - @returns {Date} - The unix timestamp
- - @example - `var ts = new Date().getUnixTimestamp`
+ - @example - `var ts = new ProtoDate().getUnixTimestamp`
 
-### `new Date().getTimezone()`
+### `new ProtoDate().getTimezone()`
 
  - Get the timezone of the date object (*This functionality is only available in the `protodate.tz.*` files*)
  - @returns {String} - The timezone of the date object
- - @example - `var tz = new Date().getTimezone()` eg. `'America/New_York'`
+ - @example - `var tz = new ProtoDate().getTimezone()` eg. `'America/New_York'`
 
-### `new Date().isDST()`
+### `new ProtoDate().isDST()`
 
  - Does the date take place during Daylight Savings Time (*This functionality is only available in the `protodate.tz.*` files*)
  - @returns {Boolean} - True if the date is during DST
- - @example - `var dst = new Date().isDST()` will be true if DST is currently in effect.
+ - @example - `var dst = new ProtoDate().isDST()` will be true if DST is currently in effect.
 
-### `new Date().setTimezone()`
+### `new ProtoDate().setTimezone()`
 
  - Convert the date to another timezone (*This functionality is only available in the `protodate.tz.*` files*)
  - @param {string} timezone - A [timezone string](#timezone-reference), eg 'America/Los_Angeles'
- - @returns {Date} - Returns the date object for chainability
- - @example - `var sydney = new Date().setTimezone('Australia/Sydney')` a date representing the current time in Sydney.
+ - @returns {ProtoDate} - Returns the date object for chainability
+ - @example - `var sydney = new ProtoDate().setTimezone('Australia/Sydney')` a date representing the current time in Sydney.
+
+### `new ProtoDate().toDate()`
+
+ - Convert the ProtoDate object to Date object.
+ - @returns {Date} - Returns a native Date object.
+ - @example - `var date = new ProtoDate().toDate()`
 
 ## Static Methods
 
-### `Date.parse(dateStr[, formatStr])`
+### `ProtoDate.parse(dateStr[, formatStr])`
 
  - Parse a Date string and return a Date object.
  - @param {string} dateStr - The date string to parse (eg. 'January 3rd 2034' or '2034/01/03 23:00').
  - @param {string} formatStr - A format string explaining the format the date string is in. This parameter is optional, parse will attempt to guess the format if not provided but it's faster if the format is known.
- - @returns {Date|false} - The parsed Date object or false if either parameter is nonsense.
+ - @returns {ProtoDate|false} - The parsed Date object or false if either parameter is nonsense.
 
-### `Date.guessFormat(dateStr)`
+### `ProtoDate.guessFormat(dateStr)`
 
  - Guess the format string used for a given date string.
  - @param {string} dateStr - The date string to guess the format of.
  - @returns {string|false} - The probable format string or false if the input is nonsense.
 
-### `Date.isDate(date)`
+### `ProtoDate.isDate(date)`
 
  - Validate a date object.
  - @param {any} date - The object to test.
  - @returns {boolean} - true if the object is a valid Date instance, else false.
 
-### `Date.validateFormat(dateStr, formatStr)`
+### `ProtoDate.validateFormat(dateStr, formatStr)`
 
  - Validate a date string against a format string.
  - @param {string} - The date string to test.
  - @param {string} - The format string to test the date string against.
  - @returns {boolean} - True if the date string matches the format string else false.
 
-### `Date.isDSTObserved(timezone)`
+### `ProtoDate.isDSTObserved(timezone)`
 
  - Does the given timezone *ever* observe Daylight Savings Time. (*This functionality is only available in the `protodate.tz.*` files*)
  - @param {string} timezone - A [timezone string](#timezone-reference), eg 'America/Los_Angeles'
  - @returns {boolean} - True if the timezone ever observes DST.
+
+### `ProtoDate.fromDate(date)`
+
+ - Get a ProtoDate object from a native Date object
+ - @param {Date} date - A native Date object
+ - @returns {ProtoDate} - The converted ProtoDate object.
+ - @example - `const protodate = ProtoDate.fromDate(new Date())`
 
 ## Formatting Reference
 
