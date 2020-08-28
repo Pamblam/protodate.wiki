@@ -84,7 +84,7 @@ Number 31536000000 - represents a year.
 ### `new ProtoDate().elapsedSince(date)`
 
  - Get the elapsed time between the instance date and the date given.
- - @param {ProtoDate} date - A starting or ending Date.
+ - @param {ProtoDate} date - A starting or ending ProtoDate.
  - @returns {object} elapsed - The returned object contains 6 numeric properties and 2 methods:
    - elapsed.y {number} number of years elapsed between the two Dates.
    - elapsed.d {number} number of days elapsed between the two dates (after calculating years).
@@ -97,24 +97,24 @@ Number 31536000000 - represents a year.
 
 ### `new ProtoDate().plus(quantity, period)`
 
- - Add a certain amount of time to the Date instance.
+ - Add a certain amount of time to the ProtoDate instance.
  - @param {number} quantity - The number of `period`s to add.
- - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
- - @returns {Date} - Mutates the date and returns itself.
- - @example - `new ProtoDate().plus(3, Date.MINUTE).plus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the future.
+ - @param {number} period - Any of the ProtoDate period constants (eg. `ProtoDate.DAY` or `ProtoDate.YEAR`).
+ - @returns {ProtoDate} - Mutates the date and returns itself.
+ - @example - `new ProtoDate().plus(3, ProtoDate.MINUTE).plus(30, ProtoDate.SECONDS)` creates a ProtoDate instance 3 minutes and 30 seconds in the future.
 
 ### `new ProtoDate().minus(quantity, period)`
 
- - Subtract a certain amount of time from the Date instance.
+ - Subtract a certain amount of time from the ProtoDate instance.
  - @param {number} quantity - The number of `period`s to subtract.
- - @param {number} period - Any of the Date period constants (eg. `Date.DAY` or `Date.YEAR`).
- - @returns {Date} - Mutates the date and returns itself.
- - @example - `new ProtoDate().minus(3, Date.MINUTE).minus(30, Date.SECONDS)` creates a Date instance 3 minutes and 30 seconds in the past.
+ - @param {number} period - Any of the ProtoDate period constants (eg. `ProtoDate.DAY` or `ProtoDate.YEAR`).
+ - @returns {ProtoDate} - Mutates the date and returns itself.
+ - @example - `new ProtoDate().minus(3, ProtoDate.MINUTE).minus(30, ProtoDate.SECONDS)` creates a ProtoDate instance 3 minutes and 30 seconds in the past.
 
 ### `new ProtoDate().getUnixTimestamp()`
 
  - Get the unix timestamp of the date object
- - @returns {Date} - The unix timestamp
+ - @returns {Number} - The unix timestamp
  - @example - `var ts = new ProtoDate().getUnixTimestamp`
 
 ### `new ProtoDate().getTimezone()`
@@ -146,10 +146,10 @@ Number 31536000000 - represents a year.
 
 ### `ProtoDate.parse(dateStr[, formatStr])`
 
- - Parse a Date string and return a Date object.
+ - Parse a date string and return a ProtoDate object.
  - @param {string} dateStr - The date string to parse (eg. 'January 3rd 2034' or '2034/01/03 23:00').
  - @param {string} formatStr - A format string explaining the format the date string is in. This parameter is optional, parse will attempt to guess the format if not provided but it's faster if the format is known.
- - @returns {ProtoDate|false} - The parsed Date object or false if either parameter is nonsense.
+ - @returns {ProtoDate|false} - The ProtoDate object or false if either parameter is nonsense.
 
 ### `ProtoDate.guessFormat(dateStr)`
 
@@ -161,7 +161,7 @@ Number 31536000000 - represents a year.
 
  - Validate a date object.
  - @param {any} date - The object to test.
- - @returns {boolean} - true if the object is a valid Date instance, else false.
+ - @returns {boolean} - true if the object is a valid Date (or ProtoDate) instance, else false.
 
 ### `ProtoDate.validateFormat(dateStr, formatStr)`
 
@@ -194,7 +194,7 @@ Each character represents part of a date format string. Characters listed as *Pa
 | *D* | A textual representation of a day, three letters  | Mon through Sun | ✔ |
 | *j* | Day of the month without leading zeros | 1 to 31 | ✔ |
 | *l* (lowercase 'L') | A full textual representation of the day of the week | Sunday through Saturday | ✔ |
-| *N* |	ISO-8601 numeric representation of the day of the week | 1 (for Monday) through 7 (for Sunday) | ✕ |
+| *N* |  ISO-8601 numeric representation of the day of the week | 1 (for Monday) through 7 (for Sunday) | ✕ |
 | *S* | English ordinal suffix for the day of the month, 2 characters | st, nd, rd or th. Works well with j | ✔ |
 | *w*  | Numeric representation of the day of the week | 0 (for Sunday) through 6 (for Saturday) | ✕ |
 | *z* | The day of the year (starting from 0) | 0 through 365 |
